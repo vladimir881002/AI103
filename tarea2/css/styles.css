@@ -1,0 +1,341 @@
+/* ============================================================
+   Beisbol101 – Hoja de estilos principal
+   Estructura: variables → reset → layout → componentes → animaciones → responsive
+   ============================================================ */
+
+/* --------------------------------------------------
+   1. Variables de diseño
+   -------------------------------------------------- */
+:root {
+  --ink: #0f172a;
+  --brand-green: #0f7f5f;
+  --brand-red: #e92730;
+}
+
+/* --------------------------------------------------
+   2. Reset básico
+   -------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------
+   3. Base del documento
+   -------------------------------------------------- */
+body {
+  margin: 0;
+  font-family: "DM Sans", sans-serif;
+  color: #fff;
+  background: radial-gradient(circle at 25% 10%, #10795d 0%, #0c624c 45%, #084738 100%);
+  min-height: 100vh;
+}
+
+/* --------------------------------------------------
+   4. Decoración de fondo
+   -------------------------------------------------- */
+.bg-pattern {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0,
+    transparent 14px,
+    rgba(255, 255, 255, 0.025) 14px,
+    rgba(255, 255, 255, 0.025) 28px
+  );
+  z-index: -2;
+}
+
+.glow {
+  position: fixed;
+  width: 48vw;
+  height: 48vw;
+  border-radius: 999px;
+  filter: blur(80px);
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.glow.one {
+  top: -14vw;
+  left: -10vw;
+  background: #4df4bf;
+}
+
+.glow.two {
+  right: -16vw;
+  bottom: -18vw;
+  background: #2bc9ff;
+}
+
+/* --------------------------------------------------
+   5. Barra de navegación
+   -------------------------------------------------- */
+.topbar {
+  height: 84px;
+  background: #f2f4f7;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  border-bottom: 1px solid #e7e9ef;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-ball {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--brand-red);
+  position: relative;
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+.brand-ball::before,
+.brand-ball::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+}
+
+.brand-ball::before {
+  border-left-color: #fff;
+  transform: rotate(10deg);
+}
+
+.brand-ball::after {
+  border-right-color: #fff;
+  transform: rotate(10deg);
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: "Sora", sans-serif;
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+}
+
+.brand h1 span {
+  color: var(--brand-red);
+}
+
+.nav {
+  display: flex;
+  gap: 2.2rem;
+  font-weight: 700;
+}
+
+.nav a {
+  color: #5b6884;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: #0ea877;
+}
+
+/* --------------------------------------------------
+   6. Hero
+   -------------------------------------------------- */
+.hero {
+  max-width: 1100px;
+  margin: 0 auto;
+  min-height: calc(100vh - 84px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.4rem 4rem;
+  text-align: center;
+}
+
+.hero-content {
+  width: min(840px, 100%);
+  animation: rise 0.9s ease both;
+}
+
+/* --------------------------------------------------
+   7. Componentes
+   -------------------------------------------------- */
+
+/* Chip / badge */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  background: linear-gradient(180deg, #10926d, #0b7659);
+  color: #e7fff6;
+  font-weight: 800;
+  font-size: 1.55rem;
+  letter-spacing: 0.04em;
+}
+
+/* Título principal */
+.hero h2 {
+  font-family: "Sora", sans-serif;
+  margin: 1.8rem 0 1.1rem;
+  font-size: clamp(2.1rem, 8.4vw, 5.15rem);
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+
+.hero h2 .accent {
+  color: #ff7e83;
+}
+
+/* Párrafo descriptivo */
+.hero p {
+  margin: 0 auto;
+  width: min(790px, 100%);
+  font-size: clamp(1.05rem, 2.2vw, 2rem);
+  color: #d8f4ea;
+  line-height: 1.4;
+}
+
+/* Fila de botones */
+.cta-row {
+  margin-top: 2.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Botones */
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 0.95rem 1.8rem;
+  font-size: clamp(1rem, 1.2vw, 1.45rem);
+  font-weight: 800;
+  min-width: 230px;
+  cursor: pointer;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, background-color 0.24s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.22);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn-primary {
+  background: var(--brand-red);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #0e8461;
+  color: #f4fff9;
+  border: 1px solid #32b98a;
+}
+
+/* Diamante decorativo */
+.diamond {
+  margin: 2.5rem auto 0;
+  width: min(760px, 90vw);
+  height: 300px;
+  position: relative;
+}
+
+.diamond::before,
+.diamond::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.diamond::before {
+  top: 28px;
+  width: 320px;
+  height: 320px;
+  border: 8px solid #0dc194;
+  border-bottom: 0;
+  border-right: 0;
+  transform: translateX(-50%) rotate(45deg);
+  opacity: 0.6;
+}
+
+.diamond::after {
+  top: 0;
+  width: 42px;
+  height: 42px;
+  background: #f6f8fb;
+  border-radius: 6px;
+  border: 3px solid #d7dde8;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* --------------------------------------------------
+   8. Animaciones
+   -------------------------------------------------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------
+   9. Responsive
+   -------------------------------------------------- */
+@media (max-width: 860px) {
+  .topbar {
+    flex-direction: column;
+    height: auto;
+    padding: 0.9rem 1rem;
+    gap: 0.9rem;
+  }
+
+  .brand h1 {
+    font-size: 1.45rem;
+  }
+
+  .nav {
+    width: 100%;
+    justify-content: center;
+    gap: 1.1rem;
+    flex-wrap: wrap;
+    font-size: 0.96rem;
+  }
+
+  .hero {
+    min-height: calc(100vh - 128px);
+    padding-top: 1.5rem;
+  }
+
+  .diamond {
+    height: 190px;
+  }
+
+  .diamond::before {
+    width: 220px;
+    height: 220px;
+    border-width: 6px;
+  }
+}
